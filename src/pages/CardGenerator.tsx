@@ -6,11 +6,12 @@ import { ChevronLeft, ChevronRight, Download, Sparkles } from "lucide-react";
 import { CodeEditorCard } from "@/components/templates/CodeEditorCard";
 import { MinimalCard } from "@/components/templates/MinimalCard";
 import { NeonCard } from "@/components/templates/NeonCard";
+import { VSCodeCard } from "@/components/templates/VSCodeCard";
 import html2canvas from "html2canvas";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 
-type Template = "code" | "minimal" | "neon";
+type Template = "code" | "minimal" | "neon" | "vscode";
 
 const CardGenerator = () => {
   const navigate = useNavigate();
@@ -29,6 +30,7 @@ const CardGenerator = () => {
     { id: "code" as Template, name: "Code Editor", description: "Developer's choice" },
     { id: "minimal" as Template, name: "Minimal", description: "Clean & elegant" },
     { id: "neon" as Template, name: "Neon Glow", description: "Bold & vibrant" },
+    { id: "vscode" as Template, name: "VS Code", description: "Editor clone" },
   ];
 
   const renderTemplate = () => {
@@ -39,6 +41,8 @@ const CardGenerator = () => {
         return <MinimalCard ref={cardRef} cardData={cardData} />;
       case "neon":
         return <NeonCard ref={cardRef} cardData={cardData} />;
+      case "vscode":
+        return <VSCodeCard ref={cardRef} cardData={cardData} />;
       default:
         return <CodeEditorCard ref={cardRef} cardData={cardData} />;
     }
@@ -196,6 +200,7 @@ const CardGenerator = () => {
                       {template.id === "code" && <CodeEditorCard cardData={cardData} />}
                       {template.id === "minimal" && <MinimalCard cardData={cardData} />}
                       {template.id === "neon" && <NeonCard cardData={cardData} />}
+                      {template.id === "vscode" && <VSCodeCard cardData={cardData} />}
                     </div>
                   </div>
                   <h3 className="text-xl font-semibold mb-1">{template.name}</h3>
