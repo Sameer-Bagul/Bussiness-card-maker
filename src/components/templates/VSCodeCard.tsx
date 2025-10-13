@@ -8,14 +8,15 @@ interface VSCodeCardProps {
     email: string;
     link: string;
   };
+  firstname?: string;
 }
 
 export const VSCodeCard = forwardRef<HTMLDivElement, VSCodeCardProps>(
-  ({ cardData }, ref) => {
+  ({ cardData, firstname }, ref) => {
     return (
       <div
         ref={ref}
-        className="w-full max-w-[500px] h-[320px] relative overflow-hidden rounded-lg"
+        className="w-[500px] h-[320px] relative overflow-hidden rounded-lg"
         style={{ backgroundColor: '#1e1e1e' }}
       >
         {/* Top bar */}
@@ -25,7 +26,7 @@ export const VSCodeCard = forwardRef<HTMLDivElement, VSCodeCardProps>(
             <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
             <div className="w-3 h-3 rounded-full bg-green-500"></div>
           </div>
-          <span className="text-xs text-gray-400 font-mono">contact-card.tsx</span>
+          <span className="text-xs text-gray-400 font-mono">{firstname || "firstname"}.json</span>
           <div className="w-16"></div>
         </div>
 
@@ -46,104 +47,47 @@ export const VSCodeCard = forwardRef<HTMLDivElement, VSCodeCardProps>(
             {/* File tabs */}
             <div className="flex items-center mb-4 border-b border-gray-700 pb-1">
               <span className="text-xs text-gray-300 font-mono px-3 py-1" style={{ backgroundColor: '#1e1e1e' }}>
-                contact-card.tsx
+                {firstname || "firstname"}.json
               </span>
             </div>
 
             {/* Code content */}
             <div className="font-mono text-xs space-y-1.5">
-              <div className="flex">
-                <span className="text-gray-600 mr-4 select-none">1</span>
-                <span style={{ color: '#c586c0' }}>interface </span>
-                <span style={{ color: '#4ec9b0' }}>ContactCard </span>
-                <span className="text-gray-400">{"{"}</span>
-              </div>
-              
-              <div className="flex ml-8">
-                <span className="text-gray-600 mr-4 select-none">2</span>
-                <span style={{ color: '#9cdcfe' }}>name</span>
-                <span className="text-white">: </span>
-                <span style={{ color: '#4ec9b0' }}>string</span>
-                <span className="text-white">;</span>
-              </div>
-
-              <div className="flex ml-8">
-                <span className="text-gray-600 mr-4 select-none">3</span>
-                <span style={{ color: '#9cdcfe' }}>title</span>
-                <span className="text-white">: </span>
-                <span style={{ color: '#4ec9b0' }}>string</span>
-                <span className="text-white">;</span>
-              </div>
-
-              <div className="flex ml-8">
-                <span className="text-gray-600 mr-4 select-none">4</span>
-                <span style={{ color: '#9cdcfe' }}>email</span>
-                <span className="text-white">: </span>
-                <span style={{ color: '#4ec9b0' }}>string</span>
-                <span className="text-white">;</span>
-              </div>
-
-              <div className="flex ml-8">
-                <span className="text-gray-600 mr-4 select-none">5</span>
-                <span style={{ color: '#9cdcfe' }}>link</span>
-                <span className="text-white">: </span>
-                <span style={{ color: '#4ec9b0' }}>string</span>
-                <span className="text-white">;</span>
-              </div>
-
-              <div className="flex">
-                <span className="text-gray-600 mr-4 select-none">6</span>
-                <span className="text-gray-400">{"}"}</span>
-              </div>
-
-              <div className="flex">
-                <span className="text-gray-600 mr-4 select-none">7</span>
-              </div>
-
-              <div className="flex">
-                <span className="text-gray-600 mr-4 select-none">8</span>
-                <span style={{ color: '#c586c0' }}>const </span>
-                <span style={{ color: '#4fc1ff' }}>card</span>
-                <span className="text-white">: </span>
-                <span style={{ color: '#4ec9b0' }}>ContactCard </span>
-                <span className="text-white">= {"{"}</span>
-              </div>
-
-              <div className="flex ml-8">
-                <span className="text-gray-600 mr-4 select-none">9</span>
-                <span style={{ color: '#9cdcfe' }}>name</span>
-                <span className="text-white">: </span>
-                <span style={{ color: '#ce9178' }}>"{cardData.name || "@fr0gger_"}"</span>
-                <span className="text-white">,</span>
-              </div>
-
-              <div className="flex ml-8">
-                <span className="text-gray-600 mr-4 select-none">10</span>
-                <span style={{ color: '#9cdcfe' }}>title</span>
-                <span className="text-white">: </span>
-                <span style={{ color: '#ce9178' }}>"{cardData.title || "Malware Therapist"}"</span>
-                <span className="text-white">,</span>
-              </div>
-
-              <div className="flex ml-8">
-                <span className="text-gray-600 mr-4 select-none">11</span>
-                <span style={{ color: '#9cdcfe' }}>email</span>
-                <span className="text-white">: </span>
-                <span style={{ color: '#ce9178' }}>"{cardData.email || "my@email.com"}"</span>
-                <span className="text-white">,</span>
-              </div>
-
-              <div className="flex ml-8">
-                <span className="text-gray-600 mr-4 select-none">12</span>
-                <span style={{ color: '#9cdcfe' }}>link</span>
-                <span className="text-white">: </span>
-                <span style={{ color: '#ce9178' }}>"{cardData.link || "securitybreak.io"}"</span>
-              </div>
-
-              <div className="flex">
-                <span className="text-gray-600 mr-4 select-none">13</span>
-                <span className="text-white">{"}"}</span>
-              </div>
+              {(() => {
+                const codeData = [
+                  { key: 'name', value: cardData.name || "@fr0gger_" },
+                  { key: 'title', value: cardData.title || "Malware Therapist" },
+                  { key: 'email', value: cardData.email || "my@email.com" },
+                  { key: 'link', value: cardData.link || "securitybreak.io" }
+                ];
+                const codeLines = [
+                  'const card = {',
+                  ...codeData.slice(0, 3).map(item => `  ${item.key}: "${item.value}",`),
+                  `  ${codeData[3].key}: "${codeData[3].value}"`,
+                  '}'
+                ];
+                return codeLines.map((line, index) => (
+                  <div key={index} className="grid grid-cols-[40px_1fr]">
+                    <span className="text-gray-600 text-right select-none">{index + 1}</span>
+                    {index === 0 ? (
+                      <span>
+                        <span style={{ color: '#c586c0' }}>const </span>
+                        <span style={{ color: '#4fc1ff' }}>card</span>
+                        <span className="text-white"> = {"{"}</span>
+                      </span>
+                    ) : index === 5 ? (
+                      <span className="text-white">{line}</span>
+                    ) : (
+                      <span>
+                        <span style={{ color: '#9cdcfe' }}>{codeData[index - 1].key}</span>
+                        <span className="text-white">: </span>
+                        <span style={{ color: '#ce9178' }}>"{codeData[index - 1].value}"</span>
+                        {index < 4 && <span className="text-white">,</span>}
+                      </span>
+                    )}
+                  </div>
+                ));
+              })()}
             </div>
           </div>
         </div>

@@ -14,7 +14,7 @@ export const NeonCard = forwardRef<HTMLDivElement, NeonCardProps>(
     return (
       <div
         ref={ref}
-        className="p-8 rounded-3xl w-full max-w-[500px] h-[320px] relative overflow-hidden flex flex-col justify-center"
+        className="p-8 rounded-3xl w-[500px] h-[320px] relative overflow-hidden flex flex-col justify-center"
         style={{ 
           backgroundColor: '#0a0a15',
           boxShadow: '0 0 60px rgba(67, 97, 238, 0.4), 0 0 100px rgba(247, 37, 133, 0.3)'
@@ -22,8 +22,8 @@ export const NeonCard = forwardRef<HTMLDivElement, NeonCardProps>(
       >
         <div className="space-y-6 relative z-10">
           <div className="text-center">
-            <h2 
-              className="text-5xl font-bold mb-3"
+            <h2
+              className="text-5xl font-bold mb-3 line-clamp-2 overflow-hidden"
               style={{
                 color: '#fff',
                 textShadow: '0 0 20px #4361ee, 0 0 40px #4361ee, 0 0 60px #4361ee'
@@ -31,8 +31,8 @@ export const NeonCard = forwardRef<HTMLDivElement, NeonCardProps>(
             >
               {cardData.name || "@fr0gger_"}
             </h2>
-            <p 
-              className="text-2xl"
+            <p
+              className="text-2xl line-clamp-1 overflow-hidden"
               style={{
                 color: '#4cc9f0',
                 textShadow: '0 0 10px #4cc9f0'
@@ -43,10 +43,10 @@ export const NeonCard = forwardRef<HTMLDivElement, NeonCardProps>(
           </div>
 
           <div className="space-y-2 text-center font-mono">
-            <p style={{ color: '#f72585', textShadow: '0 0 10px #f72585' }}>
+            <p className="truncate" style={{ color: '#f72585', textShadow: '0 0 10px #f72585' }}>
               {cardData.email || "my@email.com"}
             </p>
-            <p style={{ color: '#4cc9f0', textShadow: '0 0 10px #4cc9f0' }}>
+            <p className="truncate" style={{ color: '#4cc9f0', textShadow: '0 0 10px #4cc9f0' }}>
               {cardData.link || "securitybreak.io"}
             </p>
           </div>

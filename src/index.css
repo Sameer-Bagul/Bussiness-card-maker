@@ -2,62 +2,26 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
+/* Design system with HSL colors */
 @layer base {
   :root {
+    /* Keep your existing color variables */
     --background: 240 10% 8%;
     --foreground: 210 40% 98%;
 
-    --card: 240 8% 12%;
-    --card-foreground: 210 40% 98%;
+    /* Gradient color variables */
+    --rose: 330 100% 50%;
+    --fandango: 315 100% 50%;
+    --grape: 270 100% 50%;
+    --neon-blue: 195 100% 50%;
+    --palatinate-blue: 225 100% 50%;
+    --chefchaouen-blue: 210 100% 50%;
+    --vivid-sky-blue: 195 80% 50%;
 
-    --popover: 240 10% 10%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 267 83% 57%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 240 8% 18%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 240 5% 20%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 219 91% 60%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 240 5% 20%;
-    --input: 240 8% 18%;
-    --ring: 267 83% 57%;
-
-    --radius: 0.75rem;
-
-    /* Gradient colors */
-    --rose: 330 93% 68%;
-    --fandango: 313 78% 52%;
-    --grape: 277 95% 43%;
-    --chrysler-blue: 269 89% 36%;
-    --dark-blue: 267 80% 35%;
-    --zaffre: 264 89% 33%;
-    --palatinate-blue: 241 56% 50%;
-    --neon-blue: 219 91% 60%;
-    --chefchaouen-blue: 201 88% 61%;
-    --vivid-sky-blue: 191 89% 61%;
-
-    --sidebar-background: 240 10% 8%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 267 83% 57%;
-    --sidebar-primary-foreground: 210 40% 98%;
-    --sidebar-accent: 240 8% 18%;
-    --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 240 5% 20%;
-    --sidebar-ring: 267 83% 57%;
+    /* Add some transition variables for consistency */
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
   }
 }
 
@@ -71,15 +35,32 @@ All colors MUST be HSL.
     background: linear-gradient(135deg, hsl(var(--background)), hsl(240 10% 6%));
     min-height: 100vh;
   }
+  
+  /* Add smooth transitions to interactive elements */
+  a, button, input, select, textarea {
+    transition: all var(--transition-fast);
+  }
+
+  /* Focus styles for accessibility */
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 2px;
+  }
 }
 
 @layer utilities {
   .glass {
     @apply bg-white/5 backdrop-blur-xl border border-white/10;
+    transition: all var(--transition-normal);
   }
 
   .glass-strong {
     @apply bg-white/10 backdrop-blur-2xl border border-white/20;
+    transition: all var(--transition-normal);
+  }
+
+  .glass:hover, .glass-strong:hover {
+    @apply bg-white/15;
   }
 
   .gradient-primary {
@@ -102,17 +83,101 @@ All colors MUST be HSL.
     );
   }
 
+  /* Fixed gradient text - added text-transparent to make gradient visible */
   .gradient-text {
-    @apply gradient-primary bg-clip-text text-transparent;
+    @apply gradient-primary;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .gradient-text-secondary {
+    @apply gradient-secondary bg-clip-text text-transparent;
   }
 
   .glow {
     box-shadow: 0 0 40px hsl(var(--neon-blue) / 0.3),
                 0 0 80px hsl(var(--grape) / 0.2);
+    transition: box-shadow var(--transition-normal);
   }
 
   .glow-strong {
     box-shadow: 0 0 60px hsl(var(--neon-blue) / 0.5),
                 0 0 100px hsl(var(--grape) / 0.3);
+    transition: box-shadow var(--transition-normal);
+  }
+  
+  /* Interactive glow effect */
+  .glow-hover:hover {
+    box-shadow: 0 0 50px hsl(var(--neon-blue) / 0.6),
+                0 0 100px hsl(var(--grape) / 0.4);
+  }
+  
+  /* Animated gradient background */
+  .gradient-animated {
+    background-size: 200% 200%;
+    animation: gradient-shift 5s ease infinite;
+  }
+
+  @keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Staggered fade-in animations */
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in-up-delay-1 {
+    animation: fade-in-up 0.6s ease-out 0.2s forwards;
+    opacity: 0;
+  }
+
+  .animate-fade-in-up-delay-2 {
+    animation: fade-in-up 0.6s ease-out 0.4s forwards;
+    opacity: 0;
+  }
+
+  .animate-fade-in-up-delay-3 {
+    animation: fade-in-up 0.6s ease-out 0.6s forwards;
+    opacity: 0;
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Enhanced hover effects */
+  .hover-lift {
+    transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Pulse animation for badges */
+  .animate-pulse-slow {
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  /* Scale on hover */
+  .hover-scale {
+    transition: transform var(--transition-normal);
+  }
+
+  .hover-scale:hover {
+    transform: scale(1.05);
   }
 }

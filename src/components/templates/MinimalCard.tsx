@@ -15,15 +15,15 @@ export const MinimalCard = forwardRef<HTMLDivElement, MinimalCardProps>(
     return (
       <div
         ref={ref}
-        className="glass-strong p-8 rounded-3xl w-full max-w-[500px] h-[320px] relative overflow-hidden flex flex-col justify-center"
+        className="glass-strong p-8 rounded-3xl w-[500px] h-[320px] relative overflow-hidden flex flex-col justify-center"
         style={{ backgroundColor: 'rgba(20, 20, 30, 0.95)' }}
       >
         <div className="space-y-6 text-center">
           <div>
-            <h2 className="text-4xl font-bold text-white mb-2">
+            <h2 className="text-4xl font-bold text-white mb-2 line-clamp-2 overflow-hidden">
               {cardData.name || "@fr0gger_"}
             </h2>
-            <p className="text-xl text-gray-300">
+            <p className="text-xl text-gray-300 line-clamp-1 overflow-hidden">
               {cardData.title || "Malware Therapist"}
             </p>
           </div>
@@ -31,13 +31,13 @@ export const MinimalCard = forwardRef<HTMLDivElement, MinimalCardProps>(
           <div className="space-y-3 pt-4">
             <div className="flex items-center justify-center gap-3 text-gray-300">
               <Mail className="w-5 h-5" style={{ color: '#4cc9f0' }} />
-              <span className="font-mono text-sm">
+              <span className="font-mono text-sm truncate">
                 {cardData.email || "my@email.com"}
               </span>
             </div>
             <div className="flex items-center justify-center gap-3 text-gray-300">
               <LinkIcon className="w-5 h-5" style={{ color: '#f72585' }} />
-              <span className="font-mono text-sm">
+              <span className="font-mono text-sm truncate">
                 {cardData.link || "securitybreak.io"}
               </span>
             </div>

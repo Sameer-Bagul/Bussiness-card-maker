@@ -7,14 +7,15 @@ interface CodeEditorCardProps {
     email: string;
     link: string;
   };
+  firstname?: string;
 }
 
 export const CodeEditorCard = forwardRef<HTMLDivElement, CodeEditorCardProps>(
-  ({ cardData }, ref) => {
+  ({ cardData, firstname }, ref) => {
     return (
       <div
         ref={ref}
-        className="glass-strong p-8 rounded-3xl glow-strong w-full max-w-[500px] h-[320px] relative overflow-hidden"
+        className="glass-strong p-8 rounded-3xl glow-strong w-[500px] h-[320px] relative overflow-hidden"
         style={{ backgroundColor: 'rgba(20, 20, 30, 0.95)' }}
       >
         {/* Code editor header */}
@@ -23,49 +24,41 @@ export const CodeEditorCard = forwardRef<HTMLDivElement, CodeEditorCardProps>(
           <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
           <div className="w-3 h-3 rounded-full bg-green-500"></div>
           <span className="ml-4 text-sm text-gray-400 font-mono">
-            Business Card.json
+            {firstname || "firstname"}.json
           </span>
         </div>
 
         {/* Code content */}
         <div className="font-mono text-sm space-y-2">
-          <div className="flex">
-            <span className="text-gray-500 mr-4">1</span>
-            <span className="text-gray-400">{"{"}</span>
-          </div>
-          
-          <div className="flex ml-8">
-            <span className="text-gray-500 mr-4">2</span>
-            <span style={{ color: '#f72585' }}>"name"</span>
-            <span className="text-white">: </span>
-            <span style={{ color: '#4cc9f0' }}>"{cardData.name || "@fr0gger_"}"</span>
-          </div>
-
-          <div className="flex ml-8">
-            <span className="text-gray-500 mr-4">3</span>
-            <span style={{ color: '#f72585' }}>"title"</span>
-            <span className="text-white">: </span>
-            <span style={{ color: '#4cc9f0' }}>"{cardData.title || "Malware Therapist"}"</span>
-          </div>
-
-          <div className="flex ml-8">
-            <span className="text-gray-500 mr-4">4</span>
-            <span style={{ color: '#f72585' }}>"email"</span>
-            <span className="text-white">: </span>
-            <span style={{ color: '#4cc9f0' }}>{cardData.email || "my@email.com"}</span>
-          </div>
-
-          <div className="flex ml-8">
-            <span className="text-gray-500 mr-4">5</span>
-            <span style={{ color: '#f72585' }}>"link"</span>
-            <span className="text-white">: </span>
-            <span style={{ color: '#4cc9f0' }}>{cardData.link || "securitybreak.io"}</span>
-          </div>
-
-          <div className="flex">
-            <span className="text-gray-500 mr-4">6</span>
-            <span className="text-gray-400">{"}"}</span>
-          </div>
+          {(() => {
+            const codeData = [
+              { key: 'name', value: cardData.name || "@fr0gger_" },
+              { key: 'title', value: cardData.title || "Malware Therapist" },
+              { key: 'email', value: cardData.email || "my@email.com" },
+              { key: 'link', value: cardData.link || "securitybreak.io" }
+            ];
+            const codeLines = [
+              '{',
+              ...codeData.slice(0, 3).map(item => `  "${item.key}": "${item.value}",`),
+              `  "${codeData[3].key}": "${codeData[3].value}"`,
+              '}'
+            ];
+            return codeLines.map((line, index) => (
+              <div key={index} className="grid grid-cols-[40px_1fr]">
+                <span className="text-gray-500 text-right">{index + 1}</span>
+                {index === 0 || index === 5 ? (
+                  <span className="text-gray-400">{line}</span>
+                ) : (
+                  <span>
+                    <span style={{ color: '#f72585' }}>"{codeData[index - 1].key}"</span>
+                    <span className="text-white">: </span>
+                    <span style={{ color: '#4cc9f0' }}>"{codeData[index - 1].value}"</span>
+                    {index < 4 && <span className="text-white">,</span>}
+                  </span>
+                )}
+              </div>
+            ));
+          })()}
         </div>
 
         {/* Decorative gradient overlay */}
