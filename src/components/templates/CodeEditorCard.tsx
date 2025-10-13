@@ -1,4 +1,5 @@
 import { forwardRef } from "react";
+import { QRCodeComponent } from "@/components/QRCodeComponent";
 
 interface CodeEditorCardProps {
   cardData: {
@@ -27,19 +28,28 @@ export const CodeEditorCard = forwardRef<HTMLDivElement, CodeEditorCardProps>(
           className="glass-strong p-8 rounded-3xl glow-strong w-[500px] h-[320px] relative overflow-hidden flex flex-col justify-center items-center"
           style={{ backgroundColor: 'rgba(20, 20, 30, 0.95)' }}
         >
-          <div className="text-center space-y-4 z-10">
-            <h2 className="text-3xl font-bold gradient-text">{cardData.companyName}</h2>
+          {/* Background Logo with Opacity */}
+          {cardData.logo && (
+            <div className="absolute inset-0 flex items-center justify-center opacity-5 z-0">
+              <img src={cardData.logo} alt="Background Logo" className="w-64 h-64 object-contain" />
+            </div>
+          )}
+
+          <div className="text-center space-y-4 z-10 relative">
+            {cardData.companyName && (
+              <h2 className="text-3xl font-bold gradient-text">{cardData.companyName}</h2>
+            )}
             {cardData.tagline && (
               <p className="text-lg italic" style={{ color: '#4cc9f0' }}>"{cardData.tagline}"</p>
             )}
             {cardData.description && (
-              <p className="text-sm text-gray-300 max-w-md">{cardData.description}</p>
+              <p className="text-sm text-gray-300 max-w-md leading-relaxed">{cardData.description}</p>
             )}
-            <div className="mt-6 p-4 bg-white rounded-xl">
-              <div className="w-32 h-32 mx-auto flex items-center justify-center">
-                <div className="text-xs text-center font-mono text-gray-700">QR Code<br/>{cardData.link}</div>
+            {cardData.link && (
+              <div className="mt-6 flex justify-center">
+                <QRCodeComponent value={cardData.link} size={120} />
               </div>
-            </div>
+            )}
           </div>
           
           <div className="absolute inset-0 opacity-5 pointer-events-none" style={{
@@ -58,25 +68,32 @@ export const CodeEditorCard = forwardRef<HTMLDivElement, CodeEditorCardProps>(
         className="glass-strong p-8 rounded-3xl glow-strong w-[500px] h-[320px] relative overflow-hidden"
         style={{ backgroundColor: 'rgba(20, 20, 30, 0.95)' }}
       >
+        {/* Background Logo with Opacity */}
+        {cardData.logo && (
+          <div className="absolute inset-0 flex items-center justify-center opacity-5 z-0">
+            <img src={cardData.logo} alt="Background Logo" className="w-64 h-64 object-contain" />
+          </div>
+        )}
+
         {/* Code editor header */}
-        <div className="flex items-center gap-2 mb-6">
+        <div className="flex items-center gap-2 mb-6 relative z-10">
           <div className="w-3 h-3 rounded-full bg-red-500"></div>
           <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
           <div className="w-3 h-3 rounded-full bg-green-500"></div>
           <span className="ml-4 text-sm text-gray-400 font-mono">
-            {firstname || "firstname"}.json
+            {firstname || cardData.name?.split(' ')[0] || "contact"}.json
           </span>
         </div>
 
         {/* Logo */}
         {cardData.logo && (
-          <div className="flex justify-center mb-4">
+          <div className="flex justify-center mb-4 relative z-10">
             <img src={cardData.logo} alt="Logo" className="h-12 w-12 object-contain" />
           </div>
         )}
 
         {/* Code content */}
-        <div className="font-mono text-xs space-y-1">
+        <div className="font-mono text-xs space-y-1 relative z-10">
           {(() => {
             const codeData = [
               { key: 'name', value: cardData.name },

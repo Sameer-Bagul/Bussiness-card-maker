@@ -2,7 +2,9 @@ import { useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ChevronLeft, ChevronRight, Download, Sparkles } from "lucide-react";
+import { Textarea } from "@/components/ui/textarea";
+import { Card } from "@/components/ui/card";
+import { ChevronLeft, ChevronRight, Download, Sparkles, Upload } from "lucide-react";
 import { CodeEditorCard } from "@/components/templates/CodeEditorCard";
 import { MinimalCard } from "@/components/templates/MinimalCard";
 import { NeonCard } from "@/components/templates/NeonCard";
@@ -129,7 +131,7 @@ const CardGenerator = () => {
 
   const canProceed = () => {
     if (step === 1) {
-      return firstName && lastName && title && email && phone && link && companyName;
+      return firstName && lastName; // Only name is required now
     }
     return true;
   };
@@ -166,181 +168,218 @@ const CardGenerator = () => {
 
         {/* Step 1: User Info */}
         {step === 1 && (
-          <div className="max-w-lg mx-auto space-y-8 animate-fade-in">
+          <div className="max-w-2xl mx-auto space-y-8 animate-fade-in">
             <div className="text-center space-y-2">
               <h2 className="text-3xl md:text-4xl font-bold gradient-text animate-fade-in-up">Your Information</h2>
-              <p className="text-muted-foreground animate-fade-in-up-delay-1">Enter your details to get started</p>
+              <p className="text-muted-foreground animate-fade-in-up-delay-1">All fields are optional except name</p>
             </div>
 
-            <div className="glass p-8 md:p-10 rounded-2xl space-y-6 animate-fade-in-up-delay-2">
-              {/* Logo Upload */}
-              <div className="space-y-2">
-                <Label htmlFor="logo">Company Logo</Label>
-                <Input
-                  id="logo"
-                  type="file"
-                  accept="image/*"
-                  onChange={handleLogoUpload}
-                  className="glass-strong border-primary/20 focus:border-primary/50 transition-colors"
-                />
-                {logo && (
-                  <div className="mt-2 flex justify-center">
-                    <img src={logo} alt="Logo preview" className="h-16 w-16 object-contain rounded" />
+            <Card className="glass-strong p-8 md:p-10 border-primary/20 animate-fade-in-up-delay-2">
+              <div className="space-y-8">
+                {/* Logo Upload */}
+                <div className="space-y-3">
+                  <Label htmlFor="logo" className="text-base font-semibold">Company Logo</Label>
+                  <div className="flex items-center gap-4">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="relative overflow-hidden group"
+                      onClick={() => document.getElementById('logo')?.click()}
+                    >
+                      <Upload className="w-4 h-4 mr-2" />
+                      {logo ? 'Change Logo' : 'Upload Logo'}
+                    </Button>
+                    {logo && (
+                      <div className="flex items-center gap-3">
+                        <img src={logo} alt="Logo preview" className="h-12 w-12 object-contain rounded-lg border border-primary/20" />
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => setLogo("")}
+                          className="text-muted-foreground hover:text-destructive"
+                        >
+                          Remove
+                        </Button>
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="firstName">First Name *</Label>
                   <Input
-                    id="firstName"
-                    placeholder="Sameer"
-                    value={firstName}
-                    onChange={(e) => setFirstName(e.target.value)}
-                    className="glass-strong border-primary/20 focus:border-primary/50 transition-colors"
+                    id="logo"
+                    type="file"
+                    accept="image/*"
+                    onChange={handleLogoUpload}
+                    className="hidden"
                   />
                 </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="middleName">Middle Name</Label>
-                  <Input
-                    id="middleName"
-                    placeholder="Middle Name"
-                    value={middleName}
-                    onChange={(e) => setMiddleName(e.target.value)}
-                    className="glass-strong border-primary/20 focus:border-primary/50 transition-colors"
-                  />
-                </div>
-              </div>
+                {/* Personal Information */}
+                <div className="space-y-4">
+                  <h3 className="text-lg font-semibold gradient-text">Personal Information</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="firstName">First Name *</Label>
+                      <Input
+                        id="firstName"
+                        placeholder="Sameer"
+                        value={firstName}
+                        onChange={(e) => setFirstName(e.target.value)}
+                        className="bg-background/50 border-primary/20 focus:border-primary/50"
+                      />
+                    </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="lastName">Last Name *</Label>
-                  <Input
-                    id="lastName"
-                    placeholder="Bagul"
-                    value={lastName}
-                    onChange={(e) => setLastName(e.target.value)}
-                    className="glass-strong border-primary/20 focus:border-primary/50 transition-colors"
-                  />
-                </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="middleName">Middle Name</Label>
+                      <Input
+                        id="middleName"
+                        placeholder="Optional"
+                        value={middleName}
+                        onChange={(e) => setMiddleName(e.target.value)}
+                        className="bg-background/50 border-primary/20 focus:border-primary/50"
+                      />
+                    </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="title">Title *</Label>
-                  <Input
-                    id="title"
-                    placeholder="Founder & Product Designer"
-                    value={title}
-                    onChange={(e) => setTitle(e.target.value)}
-                    className="glass-strong border-primary/20 focus:border-primary/50 transition-colors"
-                  />
-                </div>
-              </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="lastName">Last Name *</Label>
+                      <Input
+                        id="lastName"
+                        placeholder="Bagul"
+                        value={lastName}
+                        onChange={(e) => setLastName(e.target.value)}
+                        className="bg-background/50 border-primary/20 focus:border-primary/50"
+                      />
+                    </div>
+                  </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="email">Email *</Label>
-                  <Input
-                    id="email"
-                    type="email"
-                    placeholder="sameer@wysetree.in"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="glass-strong border-primary/20 focus:border-primary/50 transition-colors"
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="phone">Phone *</Label>
-                  <Input
-                    id="phone"
-                    type="tel"
-                    placeholder="+91 98765 43210"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    className="glass-strong border-primary/20 focus:border-primary/50 transition-colors"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="link">Website *</Label>
-                <Input
-                  id="link"
-                  placeholder="www.wysetree.in"
-                  value={link}
-                  onChange={(e) => setLink(e.target.value)}
-                  className="glass-strong border-primary/20 focus:border-primary/50 transition-colors"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="companyName">Company Name *</Label>
-                <Input
-                  id="companyName"
-                  placeholder="WyseTree Labs"
-                  value={companyName}
-                  onChange={(e) => setCompanyName(e.target.value)}
-                  className="glass-strong border-primary/20 focus:border-primary/50 transition-colors"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="tagline">Tagline</Label>
-                <Input
-                  id="tagline"
-                  placeholder="Smart Tech for Modern Diagnostics"
-                  value={tagline}
-                  onChange={(e) => setTagline(e.target.value)}
-                  className="glass-strong border-primary/20 focus:border-primary/50 transition-colors"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="description">Description</Label>
-                <Input
-                  id="description"
-                  placeholder="Simplifying Diagnostics with Smart Tech Solutions"
-                  value={description}
-                  onChange={(e) => setDescription(e.target.value)}
-                  className="glass-strong border-primary/20 focus:border-primary/50 transition-colors"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="linkedin">LinkedIn (optional)</Label>
-                  <Input
-                    id="linkedin"
-                    placeholder="linkedin.com/in/username"
-                    value={linkedin}
-                    onChange={(e) => setLinkedin(e.target.value)}
-                    className="glass-strong border-primary/20 focus:border-primary/50 transition-colors"
-                  />
+                  <div className="space-y-2">
+                    <Label htmlFor="title">Professional Title</Label>
+                    <Input
+                      id="title"
+                      placeholder="Founder & Product Designer"
+                      value={title}
+                      onChange={(e) => setTitle(e.target.value)}
+                      className="bg-background/50 border-primary/20 focus:border-primary/50"
+                    />
+                  </div>
                 </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="instagram">Instagram (optional)</Label>
-                  <Input
-                    id="instagram"
-                    placeholder="@username"
-                    value={instagram}
-                    onChange={(e) => setInstagram(e.target.value)}
-                    className="glass-strong border-primary/20 focus:border-primary/50 transition-colors"
-                  />
-                </div>
-              </div>
+                {/* Contact Information */}
+                <div className="space-y-4">
+                  <h3 className="text-lg font-semibold gradient-text">Contact Information</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="email">Email</Label>
+                      <Input
+                        id="email"
+                        type="email"
+                        placeholder="sameer@wysetree.in"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        className="bg-background/50 border-primary/20 focus:border-primary/50"
+                      />
+                    </div>
 
-              <Button
-                onClick={() => setStep(2)}
-                disabled={!canProceed()}
-                className="w-full gradient-primary hover:opacity-90 hover-scale text-white font-semibold mt-8 shadow-lg hover:shadow-xl transition-all"
-              >
-                Continue
-                <ChevronRight className="ml-2 h-4 w-4" />
-              </Button>
-            </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="phone">Phone</Label>
+                      <Input
+                        id="phone"
+                        type="tel"
+                        placeholder="+91 98765 43210"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        className="bg-background/50 border-primary/20 focus:border-primary/50"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="link">Website</Label>
+                    <Input
+                      id="link"
+                      placeholder="www.wysetree.in"
+                      value={link}
+                      onChange={(e) => setLink(e.target.value)}
+                      className="bg-background/50 border-primary/20 focus:border-primary/50"
+                    />
+                  </div>
+                </div>
+
+                {/* Company Information */}
+                <div className="space-y-4">
+                  <h3 className="text-lg font-semibold gradient-text">Company Information</h3>
+                  <div className="space-y-2">
+                    <Label htmlFor="companyName">Company Name</Label>
+                    <Input
+                      id="companyName"
+                      placeholder="WyseTree Labs"
+                      value={companyName}
+                      onChange={(e) => setCompanyName(e.target.value)}
+                      className="bg-background/50 border-primary/20 focus:border-primary/50"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="tagline">Tagline</Label>
+                    <Input
+                      id="tagline"
+                      placeholder="Smart Tech for Modern Diagnostics"
+                      value={tagline}
+                      onChange={(e) => setTagline(e.target.value)}
+                      className="bg-background/50 border-primary/20 focus:border-primary/50"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="description">Description</Label>
+                    <Textarea
+                      id="description"
+                      placeholder="Simplifying Diagnostics with Smart Tech Solutions. Building tools for lab test booking, patient management, and healthcare automation."
+                      value={description}
+                      onChange={(e) => setDescription(e.target.value)}
+                      className="bg-background/50 border-primary/20 focus:border-primary/50 min-h-[100px] resize-none"
+                    />
+                  </div>
+                </div>
+
+                {/* Social Media */}
+                <div className="space-y-4">
+                  <h3 className="text-lg font-semibold gradient-text">Social Media</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="linkedin">LinkedIn</Label>
+                      <Input
+                        id="linkedin"
+                        placeholder="linkedin.com/in/username"
+                        value={linkedin}
+                        onChange={(e) => setLinkedin(e.target.value)}
+                        className="bg-background/50 border-primary/20 focus:border-primary/50"
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="instagram">Instagram</Label>
+                      <Input
+                        id="instagram"
+                        placeholder="@username"
+                        value={instagram}
+                        onChange={(e) => setInstagram(e.target.value)}
+                        className="bg-background/50 border-primary/20 focus:border-primary/50"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <Button
+                  onClick={() => setStep(2)}
+                  disabled={!canProceed()}
+                  className="w-full gradient-primary hover:opacity-90 hover-scale text-white font-semibold shadow-lg hover:shadow-xl transition-all h-12"
+                  size="lg"
+                >
+                  Continue to Templates
+                  <ChevronRight className="ml-2 h-5 w-5" />
+                </Button>
+              </div>
+            </Card>
           </div>
         )}
 

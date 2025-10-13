@@ -1,5 +1,6 @@
 import { forwardRef } from "react";
 import { Files, Search, GitBranch, Package, Settings, User } from "lucide-react";
+import { QRCodeComponent } from "@/components/QRCodeComponent";
 
 interface VSCodeCardProps {
   cardData: {
@@ -28,19 +29,28 @@ export const VSCodeCard = forwardRef<HTMLDivElement, VSCodeCardProps>(
           className="w-[500px] h-[320px] relative overflow-hidden rounded-lg flex flex-col justify-center items-center"
           style={{ backgroundColor: '#1e1e1e' }}
         >
-          <div className="text-center space-y-4 z-10 px-8">
-            <h2 className="text-3xl font-bold text-white">{cardData.companyName}</h2>
+          {/* Background Logo with Opacity */}
+          {cardData.logo && (
+            <div className="absolute inset-0 flex items-center justify-center opacity-5 z-0">
+              <img src={cardData.logo} alt="Background Logo" className="w-64 h-64 object-contain" />
+            </div>
+          )}
+
+          <div className="text-center space-y-4 z-10 px-8 relative">
+            {cardData.companyName && (
+              <h2 className="text-3xl font-bold text-white">{cardData.companyName}</h2>
+            )}
             {cardData.tagline && (
               <p className="text-lg italic" style={{ color: '#4cc9f0' }}>"{cardData.tagline}"</p>
             )}
             {cardData.description && (
-              <p className="text-sm text-gray-400 max-w-md">{cardData.description}</p>
+              <p className="text-sm text-gray-400 max-w-md leading-relaxed">{cardData.description}</p>
             )}
-            <div className="mt-6 p-4 bg-white rounded-xl">
-              <div className="w-32 h-32 mx-auto flex items-center justify-center">
-                <div className="text-xs text-center font-mono text-gray-700">QR Code<br/>{cardData.link}</div>
+            {cardData.link && (
+              <div className="mt-6 flex justify-center">
+                <QRCodeComponent value={cardData.link} size={120} />
               </div>
-            </div>
+            )}
           </div>
         </div>
       );
@@ -52,8 +62,15 @@ export const VSCodeCard = forwardRef<HTMLDivElement, VSCodeCardProps>(
         className="w-[500px] h-[320px] relative overflow-hidden rounded-lg"
         style={{ backgroundColor: '#1e1e1e' }}
       >
+        {/* Background Logo with Opacity */}
+        {cardData.logo && (
+          <div className="absolute inset-0 flex items-center justify-center opacity-5 z-0">
+            <img src={cardData.logo} alt="Background Logo" className="w-64 h-64 object-contain" />
+          </div>
+        )}
+
         {/* Top bar */}
-        <div className="h-9 flex items-center justify-between px-3" style={{ backgroundColor: '#323233' }}>
+        <div className="h-9 flex items-center justify-between px-3 relative z-10" style={{ backgroundColor: '#323233' }}>
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 rounded-full bg-red-500"></div>
             <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
@@ -63,7 +80,7 @@ export const VSCodeCard = forwardRef<HTMLDivElement, VSCodeCardProps>(
           <div className="w-16"></div>
         </div>
 
-        <div className="flex h-[calc(100%-36px)]">
+        <div className="flex h-[calc(100%-36px)] relative z-10">
           {/* Activity Bar */}
           <div className="w-12 flex flex-col items-center py-3 gap-4" style={{ backgroundColor: '#333333' }}>
             <Files className="w-5 h-5 text-gray-400 hover:text-white cursor-pointer" />
