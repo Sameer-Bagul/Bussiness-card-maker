@@ -34,7 +34,7 @@ const Landing = () => {
             <Button
               onClick={() => navigate("/create")}
               size="lg"
-              className="gradient-primary hover:opacity-90 hover-scale transition-all text-white font-semibold text-lg px-8 py-6 shadow-lg hover:shadow-xl"
+              className="gradient-primary hover:opacity-90 hover-scale transition-all text-white font-semibold text-lg px-8 py-6 shadow-lg hover:shadow-xl rounded-xl flex items-center justify-center"
             >
               Get Started
               <ArrowRight className="ml-2 h-5 w-5" />
