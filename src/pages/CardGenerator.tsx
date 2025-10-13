@@ -21,17 +21,33 @@ const CardGenerator = () => {
   const [lastName, setLastName] = useState("");
   const [title, setTitle] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [link, setLink] = useState("");
+  const [logo, setLogo] = useState<string>("");
+  const [companyName, setCompanyName] = useState("");
+  const [tagline, setTagline] = useState("");
+  const [description, setDescription] = useState("");
+  const [linkedin, setLinkedin] = useState("");
+  const [instagram, setInstagram] = useState("");
 
   const cardData = {
     name: `${firstName}${middleName ? ` ${middleName}` : ""} ${lastName}`.trim(),
     title,
     email,
+    phone,
     link,
+    logo,
+    companyName,
+    tagline,
+    description,
+    linkedin,
+    instagram,
   };
   const [selectedTemplate, setSelectedTemplate] = useState<Template>("code");
   const [isDownloading, setIsDownloading] = useState(false);
-  const cardRef = useRef<HTMLDivElement>(null);
+  const [showBack, setShowBack] = useState(false);
+  const cardFrontRef = useRef<HTMLDivElement>(null);
+  const cardBackRef = useRef<HTMLDivElement>(null);
 
   const templates = [
     { id: "code" as Template, name: "Code Editor", description: "Developer's choice" },
@@ -40,40 +56,69 @@ const CardGenerator = () => {
     { id: "vscode" as Template, name: "VS Code", description: "Editor clone" },
   ];
 
-  const renderTemplate = () => {
+  const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setLogo(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const renderTemplate = (side: 'front' | 'back') => {
+    const ref = side === 'front' ? cardFrontRef : cardBackRef;
     switch (selectedTemplate) {
       case "code":
-        return <CodeEditorCard ref={cardRef} cardData={cardData} firstname={firstName} />;
+        return <CodeEditorCard ref={ref} cardData={cardData} firstname={firstName} side={side} />;
       case "minimal":
-        return <MinimalCard ref={cardRef} cardData={cardData} />;
+        return <MinimalCard ref={ref} cardData={cardData} side={side} />;
       case "neon":
-        return <NeonCard ref={cardRef} cardData={cardData} />;
+        return <NeonCard ref={ref} cardData={cardData} side={side} />;
       case "vscode":
-        return <VSCodeCard ref={cardRef} cardData={cardData} firstname={firstName} />;
+        return <VSCodeCard ref={ref} cardData={cardData} firstname={firstName} side={side} />;
       default:
-        return <CodeEditorCard ref={cardRef} cardData={cardData} />;
+        return <CodeEditorCard ref={ref} cardData={cardData} side={side} />;
     }
   };
 
   const handleDownload = async () => {
-    if (!cardRef.current) return;
+    if (!cardFrontRef.current || !cardBackRef.current) return;
     
     setIsDownloading(true);
     try {
-      const canvas = await html2canvas(cardRef.current, {
+      // Download front
+      const frontCanvas = await html2canvas(cardFrontRef.current, {
         backgroundColor: null,
         scale: 3,
         logging: false,
         useCORS: true,
       });
       
-      const url = canvas.toDataURL("image/png");
-      const link = document.createElement("a");
-      link.download = `${cardData.name || "business-card"}.png`;
-      link.href = url;
-      link.click();
+      const frontUrl = frontCanvas.toDataURL("image/png");
+      const frontLink = document.createElement("a");
+      frontLink.download = `${cardData.name || "business-card"}-front.png`;
+      frontLink.href = frontUrl;
+      frontLink.click();
       
-      toast.success("Card downloaded successfully!");
+      // Download back
+      setTimeout(async () => {
+        const backCanvas = await html2canvas(cardBackRef.current!, {
+          backgroundColor: null,
+          scale: 3,
+          logging: false,
+          useCORS: true,
+        });
+        
+        const backUrl = backCanvas.toDataURL("image/png");
+        const backLink = document.createElement("a");
+        backLink.download = `${cardData.name || "business-card"}-back.png`;
+        backLink.href = backUrl;
+        backLink.click();
+        
+        toast.success("Both cards downloaded successfully!");
+      }, 500);
     } catch (error) {
       toast.error("Failed to download card");
       console.error(error);
@@ -84,7 +129,7 @@ const CardGenerator = () => {
 
   const canProceed = () => {
     if (step === 1) {
-      return firstName && lastName && title && email && link;
+      return firstName && lastName && title && email && phone && link && companyName;
     }
     return true;
   };
@@ -128,12 +173,29 @@ const CardGenerator = () => {
             </div>
 
             <div className="glass p-8 md:p-10 rounded-2xl space-y-6 animate-fade-in-up-delay-2">
+              {/* Logo Upload */}
+              <div className="space-y-2">
+                <Label htmlFor="logo">Company Logo</Label>
+                <Input
+                  id="logo"
+                  type="file"
+                  accept="image/*"
+                  onChange={handleLogoUpload}
+                  className="glass-strong border-primary/20 focus:border-primary/50 transition-colors"
+                />
+                {logo && (
+                  <div className="mt-2 flex justify-center">
+                    <img src={logo} alt="Logo preview" className="h-16 w-16 object-contain rounded" />
+                  </div>
+                )}
+              </div>
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="firstName">First Name *</Label>
                   <Input
                     id="firstName"
-                    placeholder="John"
+                    placeholder="Sameer"
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
                     className="glass-strong border-primary/20 focus:border-primary/50 transition-colors"
@@ -157,7 +219,7 @@ const CardGenerator = () => {
                   <Label htmlFor="lastName">Last Name *</Label>
                   <Input
                     id="lastName"
-                    placeholder="Doe"
+                    placeholder="Bagul"
                     value={lastName}
                     onChange={(e) => setLastName(e.target.value)}
                     className="glass-strong border-primary/20 focus:border-primary/50 transition-colors"
@@ -168,7 +230,7 @@ const CardGenerator = () => {
                   <Label htmlFor="title">Title *</Label>
                   <Input
                     id="title"
-                    placeholder="Software Engineer"
+                    placeholder="Founder & Product Designer"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     className="glass-strong border-primary/20 focus:border-primary/50 transition-colors"
@@ -176,27 +238,98 @@ const CardGenerator = () => {
                 </div>
               </div>
 
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="email">Email *</Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    placeholder="sameer@wysetree.in"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="glass-strong border-primary/20 focus:border-primary/50 transition-colors"
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="phone">Phone *</Label>
+                  <Input
+                    id="phone"
+                    type="tel"
+                    placeholder="+91 98765 43210"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    className="glass-strong border-primary/20 focus:border-primary/50 transition-colors"
+                  />
+                </div>
+              </div>
+
               <div className="space-y-2">
-                <Label htmlFor="email">Email *</Label>
+                <Label htmlFor="link">Website *</Label>
                 <Input
-                  id="email"
-                  type="email"
-                  placeholder="john.doe@example.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  id="link"
+                  placeholder="www.wysetree.in"
+                  value={link}
+                  onChange={(e) => setLink(e.target.value)}
                   className="glass-strong border-primary/20 focus:border-primary/50 transition-colors"
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="link">Website/Link *</Label>
+                <Label htmlFor="companyName">Company Name *</Label>
                 <Input
-                  id="link"
-                  placeholder="www.example.com"
-                  value={link}
-                  onChange={(e) => setLink(e.target.value)}
+                  id="companyName"
+                  placeholder="WyseTree Labs"
+                  value={companyName}
+                  onChange={(e) => setCompanyName(e.target.value)}
                   className="glass-strong border-primary/20 focus:border-primary/50 transition-colors"
                 />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="tagline">Tagline</Label>
+                <Input
+                  id="tagline"
+                  placeholder="Smart Tech for Modern Diagnostics"
+                  value={tagline}
+                  onChange={(e) => setTagline(e.target.value)}
+                  className="glass-strong border-primary/20 focus:border-primary/50 transition-colors"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="description">Description</Label>
+                <Input
+                  id="description"
+                  placeholder="Simplifying Diagnostics with Smart Tech Solutions"
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  className="glass-strong border-primary/20 focus:border-primary/50 transition-colors"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="linkedin">LinkedIn (optional)</Label>
+                  <Input
+                    id="linkedin"
+                    placeholder="linkedin.com/in/username"
+                    value={linkedin}
+                    onChange={(e) => setLinkedin(e.target.value)}
+                    className="glass-strong border-primary/20 focus:border-primary/50 transition-colors"
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="instagram">Instagram (optional)</Label>
+                  <Input
+                    id="instagram"
+                    placeholder="@username"
+                    value={instagram}
+                    onChange={(e) => setInstagram(e.target.value)}
+                    className="glass-strong border-primary/20 focus:border-primary/50 transition-colors"
+                  />
+                </div>
               </div>
 
               <Button
@@ -234,10 +367,10 @@ const CardGenerator = () => {
                 >
                   <div className="aspect-[4/3] mb-4 rounded-xl overflow-hidden bg-background/50 flex items-center justify-center relative">
                     <div className="scale-[0.5] origin-center transition-transform duration-300 hover:scale-[0.55]">
-                      {template.id === "code" && <CodeEditorCard cardData={cardData} firstname={firstName} />}
-                      {template.id === "minimal" && <MinimalCard cardData={cardData} />}
-                      {template.id === "neon" && <NeonCard cardData={cardData} />}
-                      {template.id === "vscode" && <VSCodeCard cardData={cardData} firstname={firstName} />}
+                      {template.id === "code" && <CodeEditorCard cardData={cardData} firstname={firstName} side="front" />}
+                      {template.id === "minimal" && <MinimalCard cardData={cardData} side="front" />}
+                      {template.id === "neon" && <NeonCard cardData={cardData} side="front" />}
+                      {template.id === "vscode" && <VSCodeCard cardData={cardData} firstname={firstName} side="front" />}
                     </div>
                     {selectedTemplate === template.id && (
                       <div className="absolute top-2 right-2 w-6 h-6 bg-primary rounded-full flex items-center justify-center">
@@ -283,9 +416,35 @@ const CardGenerator = () => {
               <p className="text-muted-foreground animate-fade-in-up-delay-1">Download and share your beautiful contact card</p>
             </div>
 
-            <div className="flex justify-center animate-fade-in-up-delay-2">
-              <div className="hover-lift transition-all duration-500">
-                {renderTemplate()}
+            <div className="space-y-6 animate-fade-in-up-delay-2">
+              {/* Front/Back Toggle */}
+              <div className="flex justify-center gap-4">
+                <Button
+                  onClick={() => setShowBack(false)}
+                  variant={!showBack ? "default" : "outline"}
+                  className={!showBack ? "gradient-primary text-white" : ""}
+                >
+                  Front Side
+                </Button>
+                <Button
+                  onClick={() => setShowBack(true)}
+                  variant={showBack ? "default" : "outline"}
+                  className={showBack ? "gradient-primary text-white" : ""}
+                >
+                  Back Side
+                </Button>
+              </div>
+
+              <div className="flex justify-center">
+                <div className="hover-lift transition-all duration-500">
+                  {showBack ? renderTemplate('back') : renderTemplate('front')}
+                </div>
+              </div>
+
+              {/* Hidden refs for download */}
+              <div className="hidden">
+                {renderTemplate('front')}
+                {renderTemplate('back')}
               </div>
             </div>
 

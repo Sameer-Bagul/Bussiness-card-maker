@@ -6,13 +6,46 @@ interface VSCodeCardProps {
     name: string;
     title: string;
     email: string;
+    phone: string;
     link: string;
+    logo: string;
+    companyName: string;
+    tagline: string;
+    description: string;
+    linkedin: string;
+    instagram: string;
   };
   firstname?: string;
+  side?: 'front' | 'back';
 }
 
 export const VSCodeCard = forwardRef<HTMLDivElement, VSCodeCardProps>(
-  ({ cardData, firstname }, ref) => {
+  ({ cardData, firstname, side = 'front' }, ref) => {
+    if (side === 'back') {
+      return (
+        <div
+          ref={ref}
+          className="w-[500px] h-[320px] relative overflow-hidden rounded-lg flex flex-col justify-center items-center"
+          style={{ backgroundColor: '#1e1e1e' }}
+        >
+          <div className="text-center space-y-4 z-10 px-8">
+            <h2 className="text-3xl font-bold text-white">{cardData.companyName}</h2>
+            {cardData.tagline && (
+              <p className="text-lg italic" style={{ color: '#4cc9f0' }}>"{cardData.tagline}"</p>
+            )}
+            {cardData.description && (
+              <p className="text-sm text-gray-400 max-w-md">{cardData.description}</p>
+            )}
+            <div className="mt-6 p-4 bg-white rounded-xl">
+              <div className="w-32 h-32 mx-auto flex items-center justify-center">
+                <div className="text-xs text-center font-mono text-gray-700">QR Code<br/>{cardData.link}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div
         ref={ref}
@@ -51,23 +84,33 @@ export const VSCodeCard = forwardRef<HTMLDivElement, VSCodeCardProps>(
               </span>
             </div>
 
+            {/* Logo */}
+            {cardData.logo && (
+              <div className="flex justify-start mb-3">
+                <img src={cardData.logo} alt="Logo" className="h-10 w-10 object-contain" />
+              </div>
+            )}
+
             {/* Code content */}
-            <div className="font-mono text-xs space-y-1.5">
+            <div className="font-mono text-[10px] space-y-0.5">
               {(() => {
                 const codeData = [
-                  { key: 'name', value: cardData.name || "@fr0gger_" },
-                  { key: 'title', value: cardData.title || "Malware Therapist" },
-                  { key: 'email', value: cardData.email || "my@email.com" },
-                  { key: 'link', value: cardData.link || "securitybreak.io" }
+                  { key: 'name', value: cardData.name },
+                  { key: 'title', value: cardData.title },
+                  { key: 'phone', value: cardData.phone },
+                  { key: 'email', value: cardData.email },
+                  { key: 'website', value: cardData.link },
+                  ...(cardData.linkedin ? [{ key: 'linkedin', value: cardData.linkedin }] : []),
+                  ...(cardData.instagram ? [{ key: 'instagram', value: cardData.instagram }] : []),
                 ];
                 const codeLines = [
                   'const card = {',
-                  ...codeData.slice(0, 3).map(item => `  ${item.key}: "${item.value}",`),
-                  `  ${codeData[3].key}: "${codeData[3].value}"`,
+                  ...codeData.slice(0, -1).map(item => `  ${item.key}: "${item.value}",`),
+                  `  ${codeData[codeData.length - 1].key}: "${codeData[codeData.length - 1].value}"`,
                   '}'
                 ];
                 return codeLines.map((line, index) => (
-                  <div key={index} className="grid grid-cols-[40px_1fr]">
+                  <div key={index} className="grid grid-cols-[30px_1fr]">
                     <span className="text-gray-600 text-right select-none">{index + 1}</span>
                     {index === 0 ? (
                       <span>
@@ -75,14 +118,14 @@ export const VSCodeCard = forwardRef<HTMLDivElement, VSCodeCardProps>(
                         <span style={{ color: '#4fc1ff' }}>card</span>
                         <span className="text-white"> = {"{"}</span>
                       </span>
-                    ) : index === 5 ? (
+                    ) : index === codeLines.length - 1 ? (
                       <span className="text-white">{line}</span>
                     ) : (
-                      <span>
+                      <span className="truncate">
                         <span style={{ color: '#9cdcfe' }}>{codeData[index - 1].key}</span>
                         <span className="text-white">: </span>
                         <span style={{ color: '#ce9178' }}>"{codeData[index - 1].value}"</span>
-                        {index < 4 && <span className="text-white">,</span>}
+                        {index < codeLines.length - 1 && <span className="text-white">,</span>}
                       </span>
                     )}
                   </div>
