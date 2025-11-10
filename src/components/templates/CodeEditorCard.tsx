@@ -5,53 +5,13 @@ interface CodeEditorCardProps {
     name: string;
     title: string;
     email: string;
-    phone: string;
     link: string;
-    logo: string;
-    companyName: string;
-    tagline: string;
-    description: string;
-    linkedin: string;
-    instagram: string;
   };
   firstname?: string;
-  side?: 'front' | 'back';
 }
 
 export const CodeEditorCard = forwardRef<HTMLDivElement, CodeEditorCardProps>(
-  ({ cardData, firstname, side = 'front' }, ref) => {
-    if (side === 'back') {
-      return (
-        <div
-          ref={ref}
-          className="glass-strong p-8 rounded-3xl glow-strong w-[500px] h-[320px] relative overflow-hidden flex flex-col justify-center items-center"
-          style={{ backgroundColor: 'rgba(20, 20, 30, 0.95)' }}
-        >
-          <div className="text-center space-y-4 z-10">
-            <h2 className="text-3xl font-bold gradient-text">{cardData.companyName}</h2>
-            {cardData.tagline && (
-              <p className="text-lg italic" style={{ color: '#4cc9f0' }}>"{cardData.tagline}"</p>
-            )}
-            {cardData.description && (
-              <p className="text-sm text-gray-300 max-w-md">{cardData.description}</p>
-            )}
-            <div className="mt-6 p-4 bg-white rounded-xl">
-              <div className="w-32 h-32 mx-auto flex items-center justify-center">
-                <div className="text-xs text-center font-mono text-gray-700">QR Code<br/>{cardData.link}</div>
-              </div>
-            </div>
-          </div>
-          
-          <div className="absolute inset-0 opacity-5 pointer-events-none" style={{
-            background: 'linear-gradient(135deg, #f72585, #b5179e, #7209b7, #4361ee)'
-          }}></div>
-          <div className="absolute -bottom-20 -right-20 w-60 h-60 opacity-20 blur-3xl rounded-full" style={{
-            background: 'linear-gradient(135deg, #7209b7, #3f37c9, #4895ef, #4cc9f0)'
-          }}></div>
-        </div>
-      );
-    }
-
+  ({ cardData, firstname }, ref) => {
     return (
       <div
         ref={ref}
@@ -68,42 +28,32 @@ export const CodeEditorCard = forwardRef<HTMLDivElement, CodeEditorCardProps>(
           </span>
         </div>
 
-        {/* Logo */}
-        {cardData.logo && (
-          <div className="flex justify-center mb-4">
-            <img src={cardData.logo} alt="Logo" className="h-12 w-12 object-contain" />
-          </div>
-        )}
-
         {/* Code content */}
-        <div className="font-mono text-xs space-y-1">
+        <div className="font-mono text-sm space-y-2">
           {(() => {
             const codeData = [
-              { key: 'name', value: cardData.name },
-              { key: 'title', value: cardData.title },
-              { key: 'phone', value: cardData.phone },
-              { key: 'email', value: cardData.email },
-              { key: 'website', value: cardData.link },
-              ...(cardData.linkedin ? [{ key: 'linkedin', value: cardData.linkedin }] : []),
-              ...(cardData.instagram ? [{ key: 'instagram', value: cardData.instagram }] : []),
+              { key: 'name', value: cardData.name || "@fr0gger_" },
+              { key: 'title', value: cardData.title || "Malware Therapist" },
+              { key: 'email', value: cardData.email || "my@email.com" },
+              { key: 'link', value: cardData.link || "securitybreak.io" }
             ];
             const codeLines = [
               '{',
-              ...codeData.slice(0, -1).map(item => `  "${item.key}": "${item.value}",`),
-              `  "${codeData[codeData.length - 1].key}": "${codeData[codeData.length - 1].value}"`,
+              ...codeData.slice(0, 3).map(item => `  "${item.key}": "${item.value}",`),
+              `  "${codeData[3].key}": "${codeData[3].value}"`,
               '}'
             ];
             return codeLines.map((line, index) => (
-              <div key={index} className="grid grid-cols-[30px_1fr]">
-                <span className="text-gray-500 text-right text-[10px]">{index + 1}</span>
-                {index === 0 || index === codeLines.length - 1 ? (
+              <div key={index} className="grid grid-cols-[40px_1fr]">
+                <span className="text-gray-500 text-right">{index + 1}</span>
+                {index === 0 || index === 5 ? (
                   <span className="text-gray-400">{line}</span>
                 ) : (
-                  <span className="truncate">
+                  <span>
                     <span style={{ color: '#f72585' }}>"{codeData[index - 1].key}"</span>
                     <span className="text-white">: </span>
                     <span style={{ color: '#4cc9f0' }}>"{codeData[index - 1].value}"</span>
-                    {index < codeLines.length - 1 && <span className="text-white">,</span>}
+                    {index < 4 && <span className="text-white">,</span>}
                   </span>
                 )}
               </div>
