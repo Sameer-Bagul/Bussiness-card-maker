@@ -221,10 +221,10 @@ const CardGenerator = () => {
                       <Label htmlFor="firstName">First Name *</Label>
                       <Input
                         id="firstName"
-                        placeholder="Sameer"
+                        placeholder="First name"
                         value={firstName}
                         onChange={(e) => setFirstName(e.target.value)}
-                        className="bg-background/50 border-primary/20 focus:border-primary/50"
+                        className="bg-background/10 placeholder:text-gray-400 placeholder:opacity-80 border-primary/10 focus:border-primary/50"
                       />
                     </div>
 
@@ -232,10 +232,10 @@ const CardGenerator = () => {
                       <Label htmlFor="middleName">Middle Name</Label>
                       <Input
                         id="middleName"
-                        placeholder="Optional"
+                        placeholder="Middle name (optional)"
                         value={middleName}
                         onChange={(e) => setMiddleName(e.target.value)}
-                        className="bg-background/50 border-primary/20 focus:border-primary/50"
+                        className="bg-background/10 placeholder:text-gray-400 placeholder:opacity-70 border-primary/10 focus:border-primary/50"
                       />
                     </div>
 
@@ -243,10 +243,10 @@ const CardGenerator = () => {
                       <Label htmlFor="lastName">Last Name *</Label>
                       <Input
                         id="lastName"
-                        placeholder="Bagul"
+                        placeholder="Last name"
                         value={lastName}
                         onChange={(e) => setLastName(e.target.value)}
-                        className="bg-background/50 border-primary/20 focus:border-primary/50"
+                        className="bg-background/10 placeholder:text-gray-400 placeholder:opacity-80 border-primary/10 focus:border-primary/50"
                       />
                     </div>
                   </div>
@@ -255,10 +255,10 @@ const CardGenerator = () => {
                     <Label htmlFor="title">Professional Title</Label>
                     <Input
                       id="title"
-                      placeholder="Founder & Product Designer"
+                      placeholder="Professional title (e.g. Product Designer)"
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
-                      className="bg-background/50 border-primary/20 focus:border-primary/50"
+                      className="bg-background/10 placeholder:text-gray-400 placeholder:opacity-70 border-primary/10 focus:border-primary/50"
                     />
                   </div>
                 </div>
@@ -272,10 +272,10 @@ const CardGenerator = () => {
                       <Input
                         id="email"
                         type="email"
-                        placeholder="sameer@wysetree.in"
+                        placeholder="name@example.com"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="bg-background/50 border-primary/20 focus:border-primary/50"
+                        className="bg-background/10 placeholder:text-gray-400 placeholder:opacity-70 border-primary/10 focus:border-primary/50"
                       />
                     </div>
 
@@ -284,10 +284,10 @@ const CardGenerator = () => {
                       <Input
                         id="phone"
                         type="tel"
-                        placeholder="+91 98765 43210"
+                        placeholder="Phone number (e.g. +1 555 555 5555)"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        className="bg-background/50 border-primary/20 focus:border-primary/50"
+                        className="bg-background/10 placeholder:text-gray-400 placeholder:opacity-70 border-primary/10 focus:border-primary/50"
                       />
                     </div>
                   </div>
@@ -296,10 +296,10 @@ const CardGenerator = () => {
                     <Label htmlFor="link">Website</Label>
                     <Input
                       id="link"
-                      placeholder="www.wysetree.in"
+                      placeholder="Website or portfolio (e.g. https://example.com)"
                       value={link}
                       onChange={(e) => setLink(e.target.value)}
-                      className="bg-background/50 border-primary/20 focus:border-primary/50"
+                      className="bg-background/10 placeholder:text-gray-400 placeholder:opacity-70 border-primary/10 focus:border-primary/50"
                     />
                   </div>
                 </div>
@@ -311,10 +311,10 @@ const CardGenerator = () => {
                     <Label htmlFor="companyName">Company Name</Label>
                     <Input
                       id="companyName"
-                      placeholder="WyseTree Labs"
+                      placeholder="Company name (optional)"
                       value={companyName}
                       onChange={(e) => setCompanyName(e.target.value)}
-                      className="bg-background/50 border-primary/20 focus:border-primary/50"
+                      className="bg-background/10 placeholder:text-gray-400 placeholder:opacity-70 border-primary/10 focus:border-primary/50"
                     />
                   </div>
 
@@ -322,10 +322,10 @@ const CardGenerator = () => {
                     <Label htmlFor="tagline">Tagline</Label>
                     <Input
                       id="tagline"
-                      placeholder="Smart Tech for Modern Diagnostics"
+                      placeholder="Short tagline (optional)"
                       value={tagline}
                       onChange={(e) => setTagline(e.target.value)}
-                      className="bg-background/50 border-primary/20 focus:border-primary/50"
+                      className="bg-background/10 placeholder:text-gray-400 placeholder:opacity-70 border-primary/10 focus:border-primary/50"
                     />
                   </div>
 
@@ -333,10 +333,10 @@ const CardGenerator = () => {
                     <Label htmlFor="description">Description</Label>
                     <Textarea
                       id="description"
-                      placeholder="Simplifying Diagnostics with Smart Tech Solutions. Building tools for lab test booking, patient management, and healthcare automation."
+                      placeholder="Short description about you or your company (optional)"
                       value={description}
                       onChange={(e) => setDescription(e.target.value)}
-                      className="bg-background/50 border-primary/20 focus:border-primary/50 min-h-[100px] resize-none"
+                      className="bg-background/10 placeholder:text-gray-400 placeholder:opacity-60 border-primary/10 focus:border-primary/50 min-h-[100px] resize-none"
                     />
                   </div>
                 </div>
@@ -349,10 +349,10 @@ const CardGenerator = () => {
                       <Label htmlFor="linkedin">LinkedIn</Label>
                       <Input
                         id="linkedin"
-                        placeholder="linkedin.com/in/username"
+                        placeholder="LinkedIn URL (e.g. linkedin.com/in/username)"
                         value={linkedin}
                         onChange={(e) => setLinkedin(e.target.value)}
-                        className="bg-background/50 border-primary/20 focus:border-primary/50"
+                        className="bg-background/10 placeholder:text-gray-400 placeholder:opacity-70 border-primary/10 focus:border-primary/50"
                       />
                     </div>
 
@@ -360,10 +360,10 @@ const CardGenerator = () => {
                       <Label htmlFor="instagram">Instagram</Label>
                       <Input
                         id="instagram"
-                        placeholder="@username"
+                        placeholder="Instagram handle (e.g. @username)"
                         value={instagram}
                         onChange={(e) => setInstagram(e.target.value)}
-                        className="bg-background/50 border-primary/20 focus:border-primary/50"
+                        className="bg-background/10 placeholder:text-gray-400 placeholder:opacity-70 border-primary/10 focus:border-primary/50"
                       />
                     </div>
                   </div>
