@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: var(--app-bg);
+  --color-surface: var(--app-surface);
+  --color-surface-raised: var(--app-surface-raised);
+  --color-border: var(--app-border);
+  --color-border-strong: var(--app-border-strong);
+  --color-fg: var(--app-fg);
+  --color-fg-secondary: var(--app-fg-secondary);
+  --color-fg-muted: var(--app-fg-muted);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --app-bg: #0f0f11;
+  --app-surface: #17171a;
+  --app-surface-raised: #1e1e22;
+  --app-border: rgba(255, 255, 255, 0.08);
+  --app-border-strong: rgba(255, 255, 255, 0.16);
+  --app-fg: #f4f4f5;
+  --app-fg-secondary: #a1a1aa;
+  --app-fg-muted: #71717a;
+  --grid-dot: rgba(255, 255, 255, 0.08);
+}
+
+html.light {
+  --app-bg: #f4f4f2;
+  --app-surface: #ffffff;
+  --app-surface-raised: #f0f0ec;
+  --app-border: rgba(0, 0, 0, 0.09);
+  --app-border-strong: rgba(0, 0, 0, 0.18);
+  --app-fg: #18181b;
+  --app-fg-secondary: #52525b;
+  --app-fg-muted: #71717a;
+  --grid-dot: rgba(0, 0, 0, 0.1);
+}
+
+* {
+  border-color: var(--app-border);
+}
+
+html,
+body {
+  background-color: var(--app-bg);
+  color: var(--app-fg);
+}
+
+.proof-grid {
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
